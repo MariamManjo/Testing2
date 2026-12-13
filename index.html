@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manjo's coffee shop</title>
+<meta name="description" content="Manjo's coffee shop. Coffee 5, cake 8, sandwich 10. Open every day, 9:00-20:00.">
+<meta name="theme-color" content="#f7a823">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<style>
+  :root {
+    --marigold: #f7a823;
+    --coffee: #43190b;
+    --apricot: #ff9470;
+    --paprika: #bf2d17;
+    --milk: #ffedcc;
+    --edge: clamp(1.25rem, 3.5vw, 4rem);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--marigold);
+    color: var(--coffee);
+    font-family: "Bagel Fat One", "Arial Rounded MT Bold", "Arial Black", sans-serif;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  h1, h2 { font-weight: inherit; }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+    min-height: 82vh;
+    min-height: 82svh;
+    padding: var(--edge);
+  }
+
+  h1 {
+    font-size: 25.5vw;
+    line-height: 1.02;
+    letter-spacing: -.02em;
+  }
+  h1 span { display: block; }
+
+  .hours h2 { font-size: 7.5vw; }
+  .hours p { margin-top: .12em; font-size: 14vw; white-space: nowrap; }
+
+  .menu { display: flex; flex-direction: column; list-style: none; }
+
+  /* Each band's height follows its price: 5, 8, 10. */
+  .menu li {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: calc(var(--price) * 1.75rem);
+    padding: 1.25rem var(--edge);
+    font-size: 14vw;
+  }
+  .coffee   { --price: 5;  background: var(--coffee);  color: var(--marigold); }
+  .cake     { --price: 8;  background: var(--apricot); color: var(--coffee); }
+  .sandwich { --price: 10; background: var(--paprika); color: var(--milk); }
+
+  @media (min-width: 800px) {
+    main { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+    .intro { min-height: 100vh; }
+    h1 { font-size: min(12.5vw, 25vh); }
+    .hours h2 { font-size: min(3.2vw, 6vh); }
+    .hours p { font-size: min(6.6vw, 12vh); }
+    .menu li {
+      flex: var(--price) 1 0;
+      min-height: 0;
+      padding-block: clamp(1rem, 2vw, 2rem);
+      font-size: min(6.8vw, 17vh);
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1><span>Manjo's </span><span>coffee </span><span>shop</span></h1>
+    <section class="hours">
+      <h2>Open every day</h2>
+      <p>9:00-20:00</p>
+    </section>
+  </header>
+  <ul class="menu" aria-label="Prices">
+    <li class="coffee"><span>Coffee</span> <span>5</span></li>
+    <li class="cake"><span>Cake</span> <span>8</span></li>
+    <li class="sandwich"><span>Sandwich</span> <span>10</span></li>
+  </ul>
+</main>
+</body>
+</html>
