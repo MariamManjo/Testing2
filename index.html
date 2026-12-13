@@ -3,103 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manjo's coffee shop</title>
+<title>~*~ Manjo's coffee shop ~*~</title>
 <meta name="description" content="Manjo's coffee shop. Coffee 5, cake 8, sandwich 10. Open every day, 9:00-20:00.">
-<meta name="theme-color" content="#f7a823">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
 <style>
-  :root {
-    --marigold: #f7a823;
-    --coffee: #43190b;
-    --apricot: #ff9470;
-    --paprika: #bf2d17;
-    --milk: #ffedcc;
-    --edge: clamp(1.25rem, 3.5vw, 4rem);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  /* Ugly on purpose. */
+  * { box-sizing: border-box; }
 
   body {
-    min-height: 100vh;
-    min-height: 100svh;
-    background: var(--marigold);
-    color: var(--coffee);
-    font-family: "Bagel Fat One", "Arial Rounded MT Bold", "Arial Black", sans-serif;
-    font-weight: 400;
-    line-height: 1;
+    margin: 0;
+    padding: 8px;
+    overflow-x: hidden;
+    text-align: center;
+    font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
+    color: #00f;
+    background-color: #0f0;
+    background-image:
+      repeating-linear-gradient(45deg, #f0f 0 14px, transparent 14px 40px),
+      repeating-linear-gradient(-45deg, #ff0 0 14px, #0f0 14px 40px);
+    cursor: crosshair;
   }
 
-  h1, h2 { font-weight: inherit; }
-
-  .intro {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 3rem;
-    min-height: 82vh;
-    min-height: 82svh;
-    padding: var(--edge);
+  .ticker {
+    overflow: hidden;
+    white-space: nowrap;
+    background: #f00;
+    color: #0f0;
+    border: 6px ridge #ff0;
+    font: bold 26px "Courier New", monospace;
   }
+  .ticker span { display: inline-block; padding-left: 100%; animation: slide 11s linear infinite; }
 
   h1 {
-    font-size: 25.5vw;
-    line-height: 1.02;
-    letter-spacing: -.02em;
+    margin: 26px 0;
+    padding: 12px 4px;
+    font-size: 15vw;
+    line-height: .95;
+    color: #ff0;
+    background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta);
+    border: 12px groove #f0f;
+    text-shadow: 3px 3px 0 #f00, 6px 6px 0 #00f, 9px 9px 0 #000;
+    transform: rotate(-4deg);
   }
-  h1 span { display: block; }
+  h1 b { display: block; }
+  h1 b:nth-child(2) { font-family: Papyrus, fantasy; color: #0ff; transform: skewX(-20deg); }
+  h1 b:nth-child(3) { font-family: "Times New Roman", serif; font-style: italic; color: #fff; text-align: right; }
 
-  .hours h2 { font-size: 7.5vw; }
-  .hours p { margin-top: .12em; font-size: 14vw; white-space: nowrap; }
-
-  .menu { display: flex; flex-direction: column; list-style: none; }
-
-  /* Each band's height follows its price: 5, 8, 10. */
-  .menu li {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: calc(var(--price) * 1.75rem);
-    padding: 1.25rem var(--edge);
-    font-size: 14vw;
+  table {
+    width: 100%;
+    border: 14px outset #0ff;
+    border-spacing: 7px;
+    background: #f80;
   }
-  .coffee   { --price: 5;  background: var(--coffee);  color: var(--marigold); }
-  .cake     { --price: 8;  background: var(--apricot); color: var(--coffee); }
-  .sandwich { --price: 10; background: var(--paprika); color: var(--milk); }
+  td { border: 7px inset #f0f; padding: 10px 4px; font-weight: bold; }
+  tr:nth-child(1) td { background: #804000; color: #ff0; font: bold 40px Impact, sans-serif; }
+  tr:nth-child(2) td { background: #ff69b4; color: #060; font: italic bold 52px "Brush Script MT", cursive; text-align: right; }
+  tr:nth-child(3) td { background: #9f0; color: #c00; font: bold 31px "Courier New", monospace; text-align: left; }
+  td i { display: inline-block; font-style: normal; animation: spin 3s linear infinite; }
+
+  .hours {
+    margin: 30px 10px;
+    padding: 14px 4px;
+    background: #ff0;
+    color: #f00;
+    border: 10px dashed #00f;
+    border-radius: 60px 0 90px 10px;
+    font-size: 30px;
+    text-decoration: underline wavy #0a0;
+    transform: rotate(3deg);
+  }
+  .hours strong { display: block; font: bold 11vw Impact, sans-serif; color: #80f; animation: wobble 2s ease-in-out infinite; }
+
+  .junk { font-size: 44px; letter-spacing: 6px; animation: blink 2s steps(1) infinite; }
+
+  @keyframes slide { to { transform: translateX(-100%); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes wobble { 50% { transform: scale(.8, 1.3) rotate(-5deg); } }
+  @keyframes blink { 60% { opacity: 0; } }
 
   @media (min-width: 800px) {
-    main { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
-    .intro { min-height: 100vh; }
-    h1 { font-size: min(12.5vw, 25vh); }
-    .hours h2 { font-size: min(3.2vw, 6vh); }
-    .hours p { font-size: min(6.6vw, 12vh); }
-    .menu li {
-      flex: var(--price) 1 0;
-      min-height: 0;
-      padding-block: clamp(1rem, 2vw, 2rem);
-      font-size: min(6.8vw, 17vh);
-    }
+    body { padding: 8px 30% 8px 2%; }
+    h1 { font-size: 10vw; }
+    .hours { margin-right: -30%; }
+    .hours strong { font-size: 8vw; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+    .ticker { white-space: normal; }
+    .ticker span { padding: 0; }
   }
 </style>
 </head>
 <body>
-<main>
-  <header class="intro">
-    <h1><span>Manjo's </span><span>coffee </span><span>shop</span></h1>
-    <section class="hours">
-      <h2>Open every day</h2>
-      <p>9:00-20:00</p>
-    </section>
-  </header>
-  <ul class="menu" aria-label="Prices">
-    <li class="coffee"><span>Coffee</span> <span>5</span></li>
-    <li class="cake"><span>Cake</span> <span>8</span></li>
-    <li class="sandwich"><span>Sandwich</span> <span>10</span></li>
-  </ul>
-</main>
+  <div class="ticker" aria-hidden="true"><span>!!! COFFEE 5 !!! CAKE 8 !!! SANDWICH 10 !!!</span></div>
+  <h1><b>Manjo's </b><b>coffee </b><b>shop</b></h1>
+  <table>
+    <tr><td>☕ COFFEE</td><td><i>5</i></td></tr>
+    <tr><td>cAkE 🍰</td><td><i>8</i></td></tr>
+    <tr><td>🥪sandwich</td><td><i>10</i></td></tr>
+  </table>
+  <div class="hours">Open every day!!!<strong>9:00-20:00</strong></div>
+  <div class="junk" aria-hidden="true">☕🍰🥪☕🍰</div>
 </body>
 </html>
